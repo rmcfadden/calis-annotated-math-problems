@@ -5,6 +5,7 @@ export type ProblemFrontmatter = {
   id?: string
   title?: string
   topic?: string
+  kind?: string
   difficulty?: number
   answer?: string
 }
@@ -17,9 +18,10 @@ export type Problem = {
   id: string
   title: string
   topic?: TopicId
+  kind: 'notes' | 'problem'
   difficulty?: number
   answer?: string
-  photoUrl: string
+  photoUrl?: string
   Mdx?: MdxProblem
 }
 
@@ -55,24 +57,38 @@ function mdxById(): Map<string, { default: MdxProblem; frontmatter?: ProblemFron
   return map
 }
 
+function toProblem(
+  id: string,
+  extra?: { default: MdxProblem; frontmatter?: ProblemFrontmatter },
+  photoUrl?: string,
+): Problem {
+  const frontmatter = extra?.frontmatter
+  return {
+    id: frontmatter?.id ?? id,
+    title: frontmatter?.title ?? titleFromId(id),
+    topic: parseTopic(frontmatter?.topic),
+    kind: frontmatter?.kind === 'notes' ? 'notes' : 'problem',
+    difficulty: frontmatter?.difficulty,
+    answer: frontmatter?.answer != null ? String(frontmatter.answer) : undefined,
+    photoUrl,
+    Mdx: extra?.default,
+  }
+}
+
 export function loadProblems(): Problem[] {
   const mdx = mdxById()
-  const problems: Problem[] = Object.entries(photoModules).map(([filePath, photoUrl]) => {
-    const id = folderIdFromPath(filePath)
-    const extra = mdx.get(id)
-    const frontmatter = extra?.frontmatter
-    return {
-      id: frontmatter?.id ?? id,
-      title: frontmatter?.title ?? titleFromId(id),
-      topic: parseTopic(frontmatter?.topic),
-      difficulty: frontmatter?.difficulty,
-      answer: frontmatter?.answer != null ? String(frontmatter.answer) : undefined,
-      photoUrl,
-      Mdx: extra?.default,
-    }
-  })
+  const byId = new Map<string, Problem>()
 
-  return problems.sort((a, b) => a.title.localeCompare(b.title))
+  for (const [filePath, photoUrl] of Object.entries(photoModules)) {
+    const id = folderIdFromPath(filePath)
+    byId.set(id, toProblem(id, mdx.get(id), photoUrl))
+  }
+
+  for (const [id, extra] of mdx) {
+    if (!byId.has(id)) byId.set(id, toProblem(id, extra))
+  }
+
+  return [...byId.values()].sort((a, b) => a.title.localeCompare(b.title))
 }
 
 export function getProblem(id: string): Problem | undefined {

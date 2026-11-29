@@ -37,17 +37,20 @@ export function Home() {
                 to={`/problem/${problem.id}`}
                 className="group block overflow-hidden rounded-md border border-ink/10 bg-paper-2 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
               >
-                <div className="aspect-[4/3] overflow-hidden bg-ink/5">
-                  <img
-                    src={problem.photoUrl}
-                    alt=""
-                    className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
-                  />
-                </div>
+                {problem.photoUrl ? (
+                  <div className="aspect-[4/3] overflow-hidden bg-ink/5">
+                    <img
+                      src={problem.photoUrl}
+                      alt=""
+                      className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                    />
+                  </div>
+                ) : null}
                 <div className="px-4 py-3">
                   <h2 className="font-serif text-lg text-ink">{problem.title}</h2>
                   <p className="mt-1 text-sm text-ink/55">
                     {topicById(problem.topic)?.label ?? 'Unsorted'}
+                    {problem.kind === 'notes' ? ' · Notes' : ''}
                   </p>
                 </div>
               </Link>

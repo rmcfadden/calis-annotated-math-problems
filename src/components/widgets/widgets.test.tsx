@@ -11,6 +11,7 @@ import { Solution } from './Solution.tsx'
 const problem: Problem = {
   id: 'p1',
   title: 'Sample',
+  kind: 'problem',
   answer: '4',
   photoUrl: '/p.svg',
 }

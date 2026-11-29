@@ -4,6 +4,7 @@ export const TOPICS = [
   { id: 'trigonometry', label: 'Trigonometry', slug: 'trigonometry' },
   { id: 'pre-calculus', label: 'Pre-Calculus', slug: 'pre-calculus' },
   { id: 'calculus', label: 'Calculus', slug: 'calculus' },
+  { id: 'calculus-ii', label: 'Calculus II', slug: 'calculus-ii' },
   { id: 'differential-equations', label: 'Differential Equations', slug: 'differential-equations' },
   { id: 'linear-algebra', label: 'Linear Algebra', slug: 'linear-algebra' },
   { id: 'analysis', label: 'Analysis', slug: 'analysis' },

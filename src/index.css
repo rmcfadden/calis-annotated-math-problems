@@ -35,6 +35,14 @@ body {
   margin: 0.85rem 0;
 }
 
+.problem-prose > h2 {
+  margin: 2rem 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
 .problem-prose a {
   color: var(--color-clay);
   text-decoration: underline;

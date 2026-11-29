@@ -9,6 +9,7 @@ import ProblemMdx, { frontmatter } from './problem.mdx'
 const problem: Problem = {
   id: 'completing-the-square',
   title: String(frontmatter.title),
+  kind: 'problem',
   topic: 'algebra',
   answer: String(frontmatter.answer),
   photoUrl: '/photo.svg',

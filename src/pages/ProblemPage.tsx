@@ -21,16 +21,21 @@ export function ProblemPage() {
 
   const topic = topicById(problem.topic)
   const Mdx = problem.Mdx
+  const notes = problem.kind === 'notes'
+  const photo = problem.photoUrl ? (
+    <figure className="mt-8 overflow-hidden rounded-md border border-ink/10 bg-paper-2 shadow-sm">
+      <img src={problem.photoUrl} alt={problem.title} className="block w-full" />
+    </figure>
+  ) : null
 
   return (
     <article className="mx-auto max-w-3xl">
       <p className="text-xs font-medium tracking-[0.2em] text-ink/50 uppercase">
         {topic?.label ?? 'Unsorted'}
+        {notes ? ' · Notes' : ''}
       </p>
       <h1 className="mt-2 font-serif text-4xl tracking-tight text-ink">{problem.title}</h1>
-      <figure className="mt-8 overflow-hidden rounded-md border border-ink/10 bg-paper-2 shadow-sm">
-        <img src={problem.photoUrl} alt={problem.title} className="block w-full" />
-      </figure>
+      {notes ? null : photo}
       {Mdx ? (
         <ProblemProvider value={problem}>
           <div className="problem-prose mt-8">
@@ -44,6 +49,7 @@ export function ProblemPage() {
           photo for hints, answers, and other widgets.
         </p>
       )}
+      {notes ? photo : null}
     </article>
   )
 }
