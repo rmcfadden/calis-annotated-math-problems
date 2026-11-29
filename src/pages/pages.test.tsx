@@ -33,6 +33,21 @@ describe('pages', () => {
     expect(screen.getByRole('heading', { name: 'Problems' })).toBeInTheDocument()
     expect(screen.getByText('Completing the square')).toBeInTheDocument()
     expect(screen.getByText('Triangle Inequality')).toBeInTheDocument()
+    expect(screen.getByText('Partial Fraction Decomposition')).toBeInTheDocument()
+  })
+
+  it('lists Calculus II notes', () => {
+    renderPath('/topic/calculus-ii')
+    expect(screen.getByRole('heading', { name: 'Calculus II' })).toBeInTheDocument()
+    expect(screen.getByText('Partial Fraction Decomposition')).toBeInTheDocument()
+  })
+
+  it('renders the PFD notes as typeset LaTeX', () => {
+    renderPath('/problem/partial-fraction-decomposition')
+    expect(screen.getByRole('heading', { name: 'Introduction' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Examples' })).toBeInTheDocument()
+    expect(screen.getByText(/Worked samples will be added here/)).toBeInTheDocument()
+    expect(screen.queryByRole('img')).not.toBeInTheDocument()
   })
 
   it('filters algebra', () => {

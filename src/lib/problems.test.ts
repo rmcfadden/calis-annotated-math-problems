@@ -20,8 +20,13 @@ describe('problems', () => {
     const problems = loadProblems()
     expect(problems.map((problem) => problem.id).sort()).toEqual([
       'completing-the-square',
+      'partial-fraction-decomposition',
       'triangle-inequality',
     ])
+    expect(getProblem('partial-fraction-decomposition')?.topic).toBe('calculus-ii')
+    expect(getProblem('partial-fraction-decomposition')?.kind).toBe('notes')
+    expect(getProblem('partial-fraction-decomposition')?.photoUrl).toBeUndefined()
+    expect(getProblem('completing-the-square')?.kind).toBe('problem')
     const algebra = getProblem('completing-the-square')
     expect(algebra?.topic).toBe('algebra')
     expect(algebra?.answer).toBe('3')
