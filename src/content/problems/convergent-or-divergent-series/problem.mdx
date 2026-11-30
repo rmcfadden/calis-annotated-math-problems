@@ -1,0 +1,79 @@
+---
+title: Convergent or Divergent Series
+topic: calculus-ii
+kind: problem
+---
+
+Determine whether this series converges or diverges:
+
+$$
+\sum_{n=1}^{\infty} \frac{10^n}{n!}
+$$
+
+<Hint>
+
+Use the ratio test. Factorials grow faster than exponentials, and $(n+1)! = (n+1)\, n!$.
+
+</Hint>
+
+<Solution>
+
+### Notes
+
+- Factorial $n!$ eventually grows much faster than the exponential $10^n$, so
+  $\displaystyle\lim_{n\to\infty}\frac{10^n}{n!} = 0$.
+- $(n+1)! = (n+1)\, n!$.
+
+### Method 1
+
+Use the ratio test for infinite series:
+
+$$
+L = \lim_{n\to\infty} \left| \frac{a_{n+1}}{a_n} \right|
+$$
+
+1. Substitute $a_n = 10^n / n!$ into the ratio test.
+
+   $$
+   L = \lim_{n\to\infty} \frac{\dfrac{10^{n+1}}{(n+1)!}}{\dfrac{10^n}{n!}}
+   $$
+
+2. Multiply the numerator and the denominator by the reciprocal of the denominator.
+
+   $$
+   \frac{10^{n+1}}{(n+1)!} \cdot \frac{n!}{10^n}
+   $$
+
+3. The denominator is now $1$.
+
+   $$
+   \frac{10^{n+1}}{(n+1)!} \cdot \frac{n!}{10^n}
+   $$
+
+4. Expand the factorial using $(n+1)! = (n+1)\, n!$.
+
+   $$
+   \frac{10^{n+1}}{(n+1)\, n!} \cdot \frac{n!}{10^n}
+   $$
+
+5. Expand $10^{n+1}$ using the product rule of exponents, $a^{m+n} = a^m a^n$, with $m = n$ and the extra exponent equal to $1$.
+
+   $$
+   \frac{10\cdot 10^n}{(n+1)\, n!} \cdot \frac{n!}{10^n}
+   $$
+
+6. Cross-cancel the common factors $n!$ and $10^n$.
+
+   $$
+   \frac{10\cdot \cancel{10^n}}{(n+1)\, \cancel{n!}} \cdot \frac{\cancel{n!}}{\cancel{10^n}} = \frac{10}{n+1}
+   $$
+
+7. Evaluate the limit.
+
+   $$
+   \lim_{n\to\infty} \frac{10}{n+1} = 0
+   $$
+
+8. $L < 1$, **SO THE SERIES CONVERGES ABSOLUTELY.**
+
+</Solution>

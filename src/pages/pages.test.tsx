@@ -34,12 +34,24 @@ describe('pages', () => {
     expect(screen.getByText('Completing the square')).toBeInTheDocument()
     expect(screen.getByText('Triangle Inequality')).toBeInTheDocument()
     expect(screen.getByText('Partial Fraction Decomposition')).toBeInTheDocument()
+    expect(screen.getByText('Convergent or Divergent Series')).toBeInTheDocument()
   })
 
   it('lists Calculus II notes', () => {
     renderPath('/topic/calculus-ii')
     expect(screen.getByRole('heading', { name: 'Calculus II' })).toBeInTheDocument()
     expect(screen.getByText('Partial Fraction Decomposition')).toBeInTheDocument()
+    expect(screen.getByText('Convergent or Divergent Series')).toBeInTheDocument()
+  })
+
+  it('renders the series problem', () => {
+    renderPath('/problem/convergent-or-divergent-series')
+    expect(
+      screen.getByRole('heading', { name: 'Convergent or Divergent Series' }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /hint/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /solution/i })).toBeInTheDocument()
+    expect(screen.queryByLabelText('Your answer')).not.toBeInTheDocument()
   })
 
   it('renders the PFD notes as typeset LaTeX', () => {
