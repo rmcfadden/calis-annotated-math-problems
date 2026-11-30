@@ -20,9 +20,13 @@ describe('problems', () => {
     const problems = loadProblems()
     expect(problems.map((problem) => problem.id).sort()).toEqual([
       'completing-the-square',
+      'convergent-or-divergent-series',
       'partial-fraction-decomposition',
       'triangle-inequality',
     ])
+    expect(getProblem('convergent-or-divergent-series')?.topic).toBe('calculus-ii')
+    expect(getProblem('convergent-or-divergent-series')?.kind).toBe('problem')
+    expect(getProblem('convergent-or-divergent-series')?.answer).toBeUndefined()
     expect(getProblem('partial-fraction-decomposition')?.topic).toBe('calculus-ii')
     expect(getProblem('partial-fraction-decomposition')?.kind).toBe('notes')
     expect(getProblem('partial-fraction-decomposition')?.photoUrl).toBeUndefined()
