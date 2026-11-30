@@ -4,6 +4,7 @@ import { routerBasename } from './lib/router-basename.ts'
 import { Author } from './pages/Author.tsx'
 import { Home } from './pages/Home.tsx'
 import { ProblemPage } from './pages/ProblemPage.tsx'
+import { WalkthroughPage } from './pages/WalkthroughPage.tsx'
 
 export function AppRoutes() {
   return (
@@ -12,6 +13,7 @@ export function AppRoutes() {
         <Route path="/" element={<Home />} />
         <Route path="/topic/:slug" element={<Home />} />
         <Route path="/problem/:id" element={<ProblemPage />} />
+        <Route path="/problem/:id/:kind/:slug" element={<WalkthroughPage />} />
         <Route path="/author" element={<Author />} />
       </Route>
     </Routes>

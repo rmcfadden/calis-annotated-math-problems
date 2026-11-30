@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 import { Home } from './Home.tsx'
 import { ProblemPage } from './ProblemPage.tsx'
+import { WalkthroughPage } from './WalkthroughPage.tsx'
 import { Author, readDataUrl } from './Author.tsx'
 
 function renderPath(path: string) {
@@ -13,6 +14,7 @@ function renderPath(path: string) {
         <Route path="/" element={<Home />} />
         <Route path="/topic/:slug" element={<Home />} />
         <Route path="/problem/:id" element={<ProblemPage />} />
+        <Route path="/problem/:id/:kind/:slug" element={<WalkthroughPage />} />
         <Route path="/author" element={<Author />} />
       </Routes>
     </MemoryRouter>,
@@ -49,9 +51,55 @@ describe('pages', () => {
     expect(
       screen.getByRole('heading', { name: 'Convergent or Divergent Series' }),
     ).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /hint/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /solution/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Hint' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Notes' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Steps' })).toBeInTheDocument()
+    expect(screen.getByText(/Substitute/i)).toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: 'Ratio Test' }).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('link', { name: 'Factorial recurrence' }).length).toBeGreaterThan(
+      0,
+    )
+    expect(screen.getByRole('link', { name: 'Reciprocal' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Cross-Cancel' })).toBeInTheDocument()
+    expect(screen.getByText(/the common factors/i)).toBeInTheDocument()
     expect(screen.queryByLabelText('Your answer')).not.toBeInTheDocument()
+  })
+
+  it('opens a named rule page', () => {
+    renderPath('/problem/convergent-or-divergent-series/hint/ratio-test')
+    expect(screen.getByRole('heading', { name: 'Ratio Test' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: 'Convergent or Divergent Series' }),
+    ).toBeInTheDocument()
+    expect(screen.getByText('Coming soon.')).toBeInTheDocument()
+    expect(screen.queryByText(/Use the ratio test/i)).not.toBeInTheDocument()
+  })
+
+  it('opens a step rule page', () => {
+    renderPath('/problem/convergent-or-divergent-series/step/5')
+    expect(screen.getByText('Step 5')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Product rule of exponents' })).toBeInTheDocument()
+    expect(screen.getByText('Coming soon.')).toBeInTheDocument()
+    expect(screen.queryByText(/extra exponent equal to/i)).not.toBeInTheDocument()
+  })
+
+  it('shows not found for a missing walkthrough page', () => {
+    renderPath('/problem/convergent-or-divergent-series/step/99')
+    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
+  })
+
+  it('shows not found for a walkthrough on a missing problem', () => {
+    renderPath('/problem/missing/hint/ratio-test')
+    expect(screen.getByRole('heading', { name: 'Problem not found' })).toBeInTheDocument()
+  })
+
+  it('handles a missing walkthrough route id', () => {
+    render(
+      <MemoryRouter>
+        <WalkthroughPage />
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('heading', { name: 'Problem not found' })).toBeInTheDocument()
   })
 
   it('renders the PFD notes as typeset LaTeX', () => {
