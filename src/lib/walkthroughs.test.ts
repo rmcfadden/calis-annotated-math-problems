@@ -4,20 +4,29 @@ import {
   getWalkthroughPart,
   isWalkthroughKind,
   walkthroughGroups,
+  walkthroughMethods,
   walkthroughPartPath,
 } from './walkthroughs.ts'
 
 describe('walkthroughs', () => {
   it('lists hint, notes, and steps for the series problem', () => {
-    const parts = getWalkthrough('convergent-or-divergent-series')
-    expect(parts).toHaveLength(12)
+    const problems = getWalkthrough('convergent-or-divergent-series')
+    expect(problems?.map((problem) => problem.number)).toEqual([1, 2])
+    expect(problems?.[0].parts).toHaveLength(12)
+    expect(problems?.[1].parts).toHaveLength(5)
     expect(getWalkthroughPart('convergent-or-divergent-series', 'hint', 'ratio-test')?.label).toBe(
       'Hint 1',
     )
     expect(
       getWalkthroughPart('convergent-or-divergent-series', 'hint', 'factorial-recurrence')?.rule,
     ).toBe('Factorial recurrence')
-    expect(walkthroughGroups(parts ?? []).map((group) => group.heading)).toEqual([
+    expect(getWalkthroughPart('convergent-or-divergent-series', 'hint', 'grouping-method')?.rule).toBe(
+      'Grouping method',
+    )
+    expect(getWalkthroughPart('convergent-or-divergent-series', 'step', 'improper-integral')?.body).toContain(
+      'DIVERGES',
+    )
+    expect(walkthroughGroups(problems?.[0].parts ?? []).map((group) => group.heading)).toEqual([
       'Hint',
       'Notes',
       'Steps',
@@ -42,6 +51,23 @@ describe('walkthroughs', () => {
     expect(isWalkthroughKind('step')).toBe(true)
     expect(isWalkthroughKind('solution')).toBe(false)
     expect(isWalkthroughKind(undefined)).toBe(false)
+  })
+
+  it('groups steps that share a method', () => {
+    expect(walkthroughMethods([])).toEqual([])
+    const integral = getWalkthrough('convergent-or-divergent-series')?.[1].parts.filter(
+      (part) => part.kind === 'step',
+    )
+    expect(walkthroughMethods(integral ?? []).map((chunk) => chunk.method)).toEqual([
+      'Method 1: Integral Test',
+    ])
+    expect(walkthroughMethods(integral ?? [])[0]?.parts).toHaveLength(2)
+    expect(
+      walkthroughMethods([
+        { kind: 'step', slug: '1', label: 'Step 1', rule: 'A', body: '' },
+        { kind: 'step', slug: '2', label: 'Step 2', rule: 'B', body: '', method: 'Second' },
+      ]).map((chunk) => chunk.method),
+    ).toEqual([undefined, 'Second'])
   })
 
   it('omits empty groups', () => {

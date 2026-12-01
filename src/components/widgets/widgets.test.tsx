@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { ProblemProvider } from '../../lib/problem-context.ts'
 import type { Problem } from '../../lib/problems.ts'
@@ -7,6 +8,7 @@ import { mdxComponents } from './mdx-components.ts'
 import { AnswerCheck } from './AnswerCheck.tsx'
 import { Hint } from './Hint.tsx'
 import { Solution } from './Solution.tsx'
+import { Walkthrough } from './Walkthrough.tsx'
 
 const problem: Problem = {
   id: 'p1',
@@ -25,6 +27,32 @@ describe('widgets', () => {
     expect(mdxComponents.Hint).toBe(Hint)
     expect(mdxComponents.Solution).toBe(Solution)
     expect(mdxComponents.AnswerCheck).toBe(AnswerCheck)
+    expect(mdxComponents.Walkthrough).toBe(Walkthrough)
+  })
+
+  it('skips a walkthrough number that is not on the page', () => {
+    render(
+      <MemoryRouter>
+        <ProblemProvider value={problem}>
+          <Walkthrough number={2}>Unused statement.</Walkthrough>
+        </ProblemProvider>
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('heading', { name: 'Problem 2' })).toBeInTheDocument()
+    expect(screen.getByText('Unused statement.')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Hint' })).not.toBeInTheDocument()
+  })
+
+  it('omits the statement when a walkthrough has no children', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <ProblemProvider value={problem}>
+          <Walkthrough number={1} />
+        </ProblemProvider>
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('heading', { name: 'Problem 1' })).toBeInTheDocument()
+    expect(container.querySelector('.problem-prose')).not.toBeInTheDocument()
   })
 
   it('toggles hint and solution', async () => {

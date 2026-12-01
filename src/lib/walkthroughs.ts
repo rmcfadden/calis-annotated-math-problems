@@ -8,10 +8,19 @@ export type WalkthroughPart = {
   label: string
   rule: string
   body: string
+  method?: string
 }
 
-const WALKTHROUGHS: Record<string, WalkthroughPart[]> = {
+export type WalkthroughProblem = {
+  number: number
+  parts: WalkthroughPart[]
+}
+
+const WALKTHROUGHS: Record<string, WalkthroughProblem[]> = {
   'convergent-or-divergent-series': [
+    {
+      number: 1,
+      parts: [
     {
       kind: 'hint',
       slug: 'ratio-test',
@@ -134,6 +143,66 @@ $$`,
       rule: 'Absolute convergence',
       body: `: $L < 1$, so the series **CONVERGES ABSOLUTELY.**`,
     },
+      ],
+    },
+    {
+      number: 2,
+      parts: [
+        {
+          kind: 'hint',
+          slug: 'integral-test',
+          label: 'Hint 1',
+          rule: 'Integral test',
+          body: 'for $f(x) = \\dfrac{1}{x}$, $x \\ge 1$.',
+        },
+        {
+          kind: 'hint',
+          slug: 'grouping-method',
+          label: 'Hint 2',
+          rule: 'Grouping method',
+          body: '',
+        },
+        {
+          kind: 'hint',
+          slug: 'p-series-test',
+          label: 'Hint 3',
+          rule: 'p-series test',
+          body: '',
+        },
+        {
+          kind: 'step',
+          slug: 'integral-test',
+          label: 'Step 1',
+          rule: 'Integral test',
+          method: 'Method 1: Integral Test',
+          body: `. Confirm $f(x) = \\dfrac{1}{x}$, $x \\ge 1$ meets the conditions.
+
+Continuous: no breaks on $[1, \\infty)$.
+
+Positive: $\\dfrac{1}{x} > 0$ for all $x \\ge 1$.
+
+Decreasing: $\\dfrac{1}{x}$ decreases as $x$ increases.`,
+        },
+        {
+          kind: 'step',
+          slug: 'improper-integral',
+          label: 'Step 2',
+          rule: 'Improper integral',
+          method: 'Method 1: Integral Test',
+          body: `. Evaluate
+
+$$
+\\int_1^{\\infty} \\frac{1}{x}\\,dx = \\ln|x|\\Big|_1^{\\infty} = \\ln(\\infty) - \\ln(1) = \\infty - 0 = \\infty
+$$
+
+$$
+\\lim_{t \\to \\infty} \\ln(t) = \\infty
+$$
+
+so the series $\\sum_{n=1}^{\\infty} \\dfrac{1}{n}$ **DIVERGES.**`,
+        },
+      ],
+    },
   ],
 }
 
@@ -141,7 +210,7 @@ export function isWalkthroughKind(value: string | undefined): value is Walkthrou
   return WALKTHROUGH_KINDS.includes(value as WalkthroughKind)
 }
 
-export function getWalkthrough(problemId: string): WalkthroughPart[] | undefined {
+export function getWalkthrough(problemId: string): WalkthroughProblem[] | undefined {
   return WALKTHROUGHS[problemId]
 }
 
@@ -151,7 +220,19 @@ export function getWalkthroughPart(
   slug: string | undefined,
 ): WalkthroughPart | undefined {
   if (!isWalkthroughKind(kind) || !slug) return undefined
-  return getWalkthrough(problemId)?.find((part) => part.kind === kind && part.slug === slug)
+  return getWalkthrough(problemId)
+    ?.flatMap((problem) => problem.parts)
+    .find((part) => part.kind === kind && part.slug === slug)
+}
+
+export function walkthroughMethods(parts: WalkthroughPart[]) {
+  const chunks: { method?: string; parts: WalkthroughPart[] }[] = []
+  for (const part of parts) {
+    const last = chunks[chunks.length - 1]
+    if (last && last.method === part.method) last.parts.push(part)
+    else chunks.push({ method: part.method, parts: [part] })
+  }
+  return chunks
 }
 
 export function walkthroughPartPath(problemId: string, part: WalkthroughPart): string {
