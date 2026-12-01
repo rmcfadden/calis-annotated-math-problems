@@ -51,9 +51,10 @@ describe('pages', () => {
     expect(
       screen.getByRole('heading', { name: 'Convergent or Divergent Series' }),
     ).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Hint' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Problem 1' })).toBeInTheDocument()
+    expect(screen.getAllByRole('heading', { name: 'Hint' })).toHaveLength(2)
     expect(screen.getByRole('heading', { name: 'Notes' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Steps' })).toBeInTheDocument()
+    expect(screen.getAllByRole('heading', { name: 'Steps' })).toHaveLength(2)
     expect(screen.getByText(/Substitute/i)).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: 'Ratio Test' }).length).toBeGreaterThan(0)
     expect(screen.getAllByRole('link', { name: 'Factorial recurrence' }).length).toBeGreaterThan(
@@ -63,6 +64,24 @@ describe('pages', () => {
     expect(screen.getByRole('link', { name: 'Cross-Cancel' })).toBeInTheDocument()
     expect(screen.getByText(/the common factors/i)).toBeInTheDocument()
     expect(screen.queryByLabelText('Your answer')).not.toBeInTheDocument()
+  })
+
+  it('renders the harmonic series as problem 2', () => {
+    renderPath('/problem/convergent-or-divergent-series')
+    expect(screen.getByRole('heading', { name: 'Problem 2' })).toBeInTheDocument()
+    expect(screen.getAllByText(/converges or diverges/i)).toHaveLength(2)
+    expect(screen.getByRole('link', { name: 'Grouping method' })).toHaveAttribute(
+      'href',
+      '/problem/convergent-or-divergent-series/hint/grouping-method',
+    )
+    expect(screen.getByRole('link', { name: 'p-series test' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Method 1: Integral Test' })).toBeInTheDocument()
+    expect(screen.getByText(/meets the conditions/i)).toBeInTheDocument()
+    expect(screen.getByText('DIVERGES.')).toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: 'Integral test' }).map((link) => link.getAttribute('href'))).toEqual([
+      '/problem/convergent-or-divergent-series/hint/integral-test',
+      '/problem/convergent-or-divergent-series/step/integral-test',
+    ])
   })
 
   it('opens a named rule page', () => {
