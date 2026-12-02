@@ -27,7 +27,7 @@ export function Sidebar({
       {mobileOpen ? (
         <button
           type="button"
-          className="fixed inset-0 z-30 bg-ink/25 md:hidden"
+          className="fixed inset-0 z-30 bg-black/40 md:hidden"
           aria-label="Close topics"
           onClick={onCloseMobile}
         />
