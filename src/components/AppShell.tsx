@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Outlet } from 'react-router-dom'
 import { Sidebar } from './Sidebar.tsx'
+import { ThemeControls } from './ThemeControls.tsx'
 
 const STORAGE_KEY = 'sidebar-collapsed'
 
@@ -52,6 +53,7 @@ export function AppShell() {
           <Link to="/" className="font-serif text-lg tracking-tight text-ink">
             Annotated math problems
           </Link>
+          <ThemeControls />
         </header>
         <main className="flex-1 px-4 py-8 md:px-10">
           <Outlet />

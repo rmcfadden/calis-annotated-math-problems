@@ -7,8 +7,22 @@
   --color-paper: #f4efe6;
   --color-paper-2: #ebe4d6;
   --color-ink: #1c1915;
-  --color-clay: #9a3412;
+  --color-clay: var(--accent, #9a3412);
   --color-moss: #3f5c46;
+}
+
+:root {
+  --accent: #9a3412;
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  --color-paper: #171410;
+  --color-paper-2: #261f1a;
+  --color-ink: #f4efe6;
+  --color-clay: color-mix(in srgb, var(--accent, #9a3412) 62%, white);
+  --color-moss: #a3c4a8;
+  color-scheme: dark;
 }
 
 html,
@@ -21,6 +35,10 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.katex {
   color: var(--color-ink);
 }
 
