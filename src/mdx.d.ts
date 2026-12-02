@@ -10,7 +10,7 @@ declare module '*.mdx' {
   }
 
   const MDXComponent: ComponentType<{
-    components?: Record<string, ComponentType>
+    components?: Record<string, ComponentType<any>>
   }>
   export default MDXComponent
 }
