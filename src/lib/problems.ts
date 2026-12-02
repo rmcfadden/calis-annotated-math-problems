@@ -11,7 +11,7 @@ export type ProblemFrontmatter = {
 }
 
 export type MdxProblem = ComponentType<{
-  components?: Record<string, ComponentType>
+  components?: Record<string, ComponentType<any>>
 }>
 
 export type Problem = {
