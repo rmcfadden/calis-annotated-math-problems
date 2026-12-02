@@ -13,7 +13,7 @@ describe('walkthroughs', () => {
     const problems = getWalkthrough('convergent-or-divergent-series')
     expect(problems?.map((problem) => problem.number)).toEqual([1, 2])
     expect(problems?.[0].parts).toHaveLength(12)
-    expect(problems?.[1].parts).toHaveLength(5)
+    expect(problems?.[1].parts).toHaveLength(8)
     expect(getWalkthroughPart('convergent-or-divergent-series', 'hint', 'ratio-test')?.label).toBe(
       'Hint 1',
     )
@@ -24,6 +24,12 @@ describe('walkthroughs', () => {
       'Grouping method',
     )
     expect(getWalkthroughPart('convergent-or-divergent-series', 'step', 'improper-integral')?.body).toContain(
+      'DIVERGES',
+    )
+    expect(getWalkthroughPart('convergent-or-divergent-series', 'step', 'powers-of-2')?.label).toBe(
+      'Step 1',
+    )
+    expect(getWalkthroughPart('convergent-or-divergent-series', 'step', 'partial-sums')?.body).toContain(
       'DIVERGES',
     )
     expect(walkthroughGroups(problems?.[0].parts ?? []).map((group) => group.heading)).toEqual([
@@ -60,8 +66,10 @@ describe('walkthroughs', () => {
     )
     expect(walkthroughMethods(integral ?? []).map((chunk) => chunk.method)).toEqual([
       'Method 1: Integral Test',
+      'Method 2: Group terms into infinitely many blocks, each summing up to at least 1/2.',
     ])
     expect(walkthroughMethods(integral ?? [])[0]?.parts).toHaveLength(2)
+    expect(walkthroughMethods(integral ?? [])[1]?.parts).toHaveLength(3)
     expect(
       walkthroughMethods([
         { kind: 'step', slug: '1', label: 'Step 1', rule: 'A', body: '' },

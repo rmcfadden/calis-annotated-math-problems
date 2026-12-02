@@ -201,6 +201,61 @@ $$
 
 so the series $\\sum_{n=1}^{\\infty} \\dfrac{1}{n}$ **DIVERGES.**`,
         },
+        {
+          kind: 'step',
+          slug: 'powers-of-2',
+          label: 'Step 1',
+          rule: 'Powers of 2',
+          method:
+            'Method 2: Group terms into infinitely many blocks, each summing up to at least 1/2.',
+          body: `. List the first $16$ terms of the series. Skip the first term $1$, then group the remaining terms by powers of $2$, starting at $2^0$: $(1, 2, 4, 8, 16, \\ldots)$.
+
+$$
+\\sum_{n=1}^{\\infty} \\frac{1}{n} = 1 + \\left(\\frac{1}{2}\\right) + \\left(\\frac{1}{3} + \\frac{1}{4}\\right) + \\left(\\frac{1}{5} + \\frac{1}{6} + \\frac{1}{7} + \\frac{1}{8}\\right)
+$$
+
+$$
++ \\left(\\frac{1}{9} + \\frac{1}{10} + \\frac{1}{11} + \\frac{1}{12} + \\frac{1}{13} + \\frac{1}{14} + \\frac{1}{15} + \\frac{1}{16}\\right) + \\cdots
+$$`,
+        },
+        {
+          kind: 'step',
+          slug: 'lower-bound',
+          label: 'Step 2',
+          rule: 'Lower bound',
+          method:
+            'Method 2: Group terms into infinitely many blocks, each summing up to at least 1/2.',
+          body: `. Find the smallest value in each group and replace every element in the set.
+
+$$
+1 + \\left(\\frac{1}{2}\\right) + \\left(\\frac{1}{4} + \\frac{1}{4}\\right) + \\left(\\frac{1}{8} + \\frac{1}{8} + \\frac{1}{8} + \\frac{1}{8}\\right)
+$$
+
+$$
++ \\left(\\frac{1}{16} + \\frac{1}{16} + \\frac{1}{16} + \\frac{1}{16} + \\frac{1}{16} + \\frac{1}{16} + \\frac{1}{16} + \\frac{1}{16}\\right) + \\cdots
+$$`,
+        },
+        {
+          kind: 'step',
+          slug: 'partial-sums',
+          label: 'Step 3',
+          rule: 'Partial sums',
+          method:
+            'Method 2: Group terms into infinitely many blocks, each summing up to at least 1/2.',
+          body: `. Sum up each group.
+
+$$
+1 + \\left(\\frac{1}{2}\\right) + \\left(\\frac{1}{2}\\right) + \\left(\\frac{1}{2}\\right) + \\left(\\frac{1}{2}\\right) + \\cdots
+$$
+
+We can always create a new group that sums to at least $\\frac{1}{2}$ as $n \\to \\infty$.
+
+$$
+\\sum_{n=1}^{\\infty} \\frac{1}{n} \\ge 1 + \\frac{1}{2} + \\frac{1}{2} + \\frac{1}{2} + \\cdots
+$$
+
+so $\\sum_{n=1}^{\\infty} \\dfrac{1}{n}$ **DIVERGES** because $1 + \\infty \\cdot \\dfrac{1}{2} = \\infty$.`,
+        },
       ],
     },
   ],
