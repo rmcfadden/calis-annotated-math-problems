@@ -76,8 +76,21 @@ describe('pages', () => {
     )
     expect(screen.getByRole('link', { name: 'p-series test' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Method 1: Integral Test' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', {
+        name: 'Method 2: Group terms into infinitely many blocks, each summing up to at least 1/2.',
+      }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Powers of 2' })).toHaveAttribute(
+      'href',
+      '/problem/convergent-or-divergent-series/step/powers-of-2',
+    )
+    expect(screen.getByRole('link', { name: 'Lower bound' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Partial sums' })).toBeInTheDocument()
     expect(screen.getByText(/meets the conditions/i)).toBeInTheDocument()
+    expect(screen.getByText(/sums to at least/i)).toBeInTheDocument()
     expect(screen.getByText('DIVERGES.')).toBeInTheDocument()
+    expect(screen.getByText('DIVERGES')).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: 'Integral test' }).map((link) => link.getAttribute('href'))).toEqual([
       '/problem/convergent-or-divergent-series/hint/integral-test',
       '/problem/convergent-or-divergent-series/step/integral-test',
